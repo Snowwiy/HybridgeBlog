@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: hybridge-blog-api
+    runtime: node
+    region: oregon
+    plan: free
+    autoDeployTrigger: 'off'
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/posts
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: '24.22.3'
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DATABASE_PATH
+        value: /tmp/hybridge-blog.sqlite
