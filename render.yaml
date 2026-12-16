@@ -5,7 +5,10 @@ services:
     region: oregon
     plan: free
     autoDeployTrigger: 'off'
-    buildCommand: npm ci --omit=dev
+    # Build the native SQLite module against Render's system libraries.
+    buildCommand: >-
+      npm_config_build_from_source=sqlite3 npm ci --omit=dev &&
+      node -e "require('sqlite3')"
     startCommand: npm start
     healthCheckPath: /api/posts
     envVars:
